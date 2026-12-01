@@ -260,6 +260,25 @@ body {
   100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(180deg) scale(0.4); }
 }
 
+.admin-export-bar {
+  background: #7c2d12;
+  color: #ffffff;
+  border-bottom: 3px solid #181512;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+
+.admin-export-bar code {
+  background: rgba(0, 0, 0, 0.35);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
 /* ==================== STICKY MARIO HUD ==================== */
 .mario-hud {
   position: sticky;

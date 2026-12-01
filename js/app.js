@@ -4,9 +4,11 @@
 
 (function () {
   const DATA = window.PORTFOLIO_DATA;
+  const BUNDLE = window.PORTFOLIO_MEDIA_BUNDLE || {};
   const Storage = window.PortfolioStorage;
   const Audio = window.MarioAudio;
-  const IS_LOCKED = Boolean(window.PORTFOLIO_LOCKED);
+  const ADMIN_MODE = new URLSearchParams(window.location.search).has("admin");
+  const IS_LOCKED = Boolean(window.PORTFOLIO_LOCKED) && !ADMIN_MODE;
   const MAX_WORLD_INDEX = 5; // 6 worlds total: 0..5
 
   const state = {
@@ -330,17 +332,22 @@
     const t = getDict();
     timeline.innerHTML = "";
     const staticExpMap = (DATA.staticMedia && DATA.staticMedia.experiences) || {};
+    const bundleExpMap = BUNDLE.experiences || {};
 
     for (const exp of DATA.experiences) {
       const info = exp[state.lang];
       const staticPhotos = (staticExpMap[exp.id] || []).map((src, i) => ({
         id: `static_${exp.id}_${i}`,
-        name: src.split("/").pop() || `Photo ${i + 1}`,
         dataUrl: src,
         isStatic: true
       }));
+      const bundledPhotos = (bundleExpMap[exp.id] || []).map((ph, i) => ({
+        id: ph.id || `bundle_${exp.id}_${i}`,
+        dataUrl: ph.dataUrl || ph,
+        isStatic: true
+      }));
       const savedPhotos = await Storage.getExpPhotos(exp.id);
-      const photos = staticPhotos.concat(savedPhotos);
+      const photos = staticPhotos.concat(bundledPhotos, savedPhotos);
       const periodText = state.lang === "en" ? exp.periodEn : exp.period;
 
       const card = document.createElement("article");
@@ -464,7 +471,10 @@
     const resetBtn = document.getElementById("cv-file-reset");
     const dlBtn = document.getElementById("cv-download-file-btn");
 
-    const attached = (DATA.staticMedia && DATA.staticMedia.cvFile) || (await Storage.getCvFile());
+    const attached =
+      (DATA.staticMedia && DATA.staticMedia.cvFile) ||
+      BUNDLE.cvFile ||
+      (await Storage.getCvFile());
     if (attached) {
       uploadedViewer.classList.remove("hidden");
       sheet.classList.add("hidden");
@@ -487,7 +497,10 @@
     dlBtn.classList.add("hidden");
 
     const isEn = state.lang === "en";
-    const avatarUrl = (DATA.staticMedia && DATA.staticMedia.avatar) || (await Storage.getHeroAvatar());
+    const avatarUrl =
+      (DATA.staticMedia && DATA.staticMedia.avatar) ||
+      BUNDLE.avatar ||
+      (await Storage.getHeroAvatar());
     const avatarHtml = avatarUrl
       ? `<img src="${avatarUrl}" alt="Nguyễn Mai Anh" />`
       : `<span>MA</span>`;
@@ -557,7 +570,10 @@
     const img = document.getElementById("hero-photo-img");
     window.MarioSprites.drawHeroAvatar(canvas);
 
-    const saved = (DATA.staticMedia && DATA.staticMedia.avatar) || (await Storage.getHeroAvatar());
+    const saved =
+      (DATA.staticMedia && DATA.staticMedia.avatar) ||
+      BUNDLE.avatar ||
+      (await Storage.getHeroAvatar());
     if (saved) {
       img.src = saved;
       img.classList.remove("hidden");
@@ -940,8 +956,45 @@
     });
   }
 
+  async function exportMediaBundleFile() {
+    const bundle = {
+      avatar: (await Storage.getHeroAvatar()) || (DATA.staticMedia && DATA.staticMedia.avatar) || "",
+      cvFile: (await Storage.getCvFile()) || (DATA.staticMedia && DATA.staticMedia.cvFile) || null,
+      experiences: {}
+    };
+    const bundleExpMap = BUNDLE.experiences || {};
+    for (const exp of DATA.experiences) {
+      const saved = await Storage.getExpPhotos(exp.id);
+      const merged = (bundleExpMap[exp.id] || []).concat(saved).map((p, idx) => ({
+        id: p.id || `ph_${exp.id}_${idx}`,
+        dataUrl: p.dataUrl || p
+      }));
+      bundle.experiences[exp.id] = merged;
+    }
+    const content =
+      "// Bundled portfolio media for cross-browser & GitHub Pages display\n" +
+      "window.PORTFOLIO_MEDIA_BUNDLE = " +
+      JSON.stringify(bundle) +
+      ";\n";
+    const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "media-bundle.js";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
   function init() {
     document.documentElement.setAttribute("data-locked", IS_LOCKED ? "true" : "false");
+    const adminBar = document.getElementById("admin-export-bar");
+    if (adminBar && ADMIN_MODE) {
+      adminBar.classList.remove("hidden");
+      const expBtn = document.getElementById("btn-export-bundle");
+      if (expBtn) expBtn.addEventListener("click", exportMediaBundleFile);
+    }
     const canvas = document.getElementById("mario-canvas");
     game = new window.MarioStageGame(canvas, {
       onScore: (pts) => {

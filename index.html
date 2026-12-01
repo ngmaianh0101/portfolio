@@ -30,7 +30,7 @@
     rel="stylesheet"
   />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Chuyển tới nội dung chính</a>
@@ -48,6 +48,12 @@
   </div>
 
   <!-- Sticky Super Mario HUD Header -->
+  <div id="admin-export-bar" class="admin-export-bar hidden">
+    <span>🛠️ <strong>Chế độ Quản trị (?admin=1)</strong> — Tải file này về rồi chép vào thư mục <code>js/media-bundle.js</code> và push lên GitHub để mọi trình duyệt đều thấy hết ảnh:</span>
+    <button type="button" id="btn-export-bundle" class="mario-btn mario-btn-small mario-btn-gold">
+      📦 Xuất media-bundle.js
+    </button>
+  </div>
   <header class="mario-hud">
     <div class="hud-inner">
       <div class="hud-brand">
@@ -715,11 +721,12 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=5"></script>
-  <script src="js/audio.js?v=5"></script>
-  <script src="js/storage.js?v=5"></script>
-  <script src="js/sprites.js?v=5"></script>
-  <script src="js/game.js?v=5"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/media-bundle.js?v=6"></script>
+  <script src="js/audio.js?v=6"></script>
+  <script src="js/storage.js?v=6"></script>
+  <script src="js/sprites.js?v=6"></script>
+  <script src="js/game.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>
