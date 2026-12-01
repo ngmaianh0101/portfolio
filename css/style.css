@@ -1576,29 +1576,6 @@ main {
   transform: scale(1.02);
 }
 
-.photo-zoom-badge {
-  position: absolute;
-  bottom: 8px;
-  right: 8px;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  border: 2px solid #000000;
-  background: rgba(15, 23, 42, 0.82);
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  font-size: 0.85rem;
-  cursor: zoom-in;
-  opacity: 0.85;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-.photo-slot:hover .photo-zoom-badge {
-  opacity: 1;
-  transform: scale(1.06);
-}
-
 .photo-del-btn {
   position: absolute;
   top: 8px;

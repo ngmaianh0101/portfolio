@@ -36,7 +36,7 @@ window.PORTFOLIO_DATA = {
       },
       intro: {
         kicker: "CHUẨN BỊ VÀO GAME",
-        title: "Chọn ống xanh, vượt thử thách, mở hồ sơ",
+        title: "Vượt thử thách, mở hồ sơ",
         subtitle: "Portfolio của Nguyễn Mai Anh được thiết kế như một hành trình Super Mario: bấm vào từng ống xanh bên dưới để điều khiển nhân vật nhảy vào khám phá từng phần hồ sơ, hoặc mở khóa toàn bộ để xem nhanh.",
         hudLabel: "Đã mở",
         p1: "Hồ sơ & Game",
@@ -188,7 +188,7 @@ window.PORTFOLIO_DATA = {
       },
       intro: {
         kicker: "GAME READY HUB",
-        title: "Pick a green pipe, clear the stage, open my profile",
+        title: "Beat the challenge, open my profile",
         subtitle: "Nguyen Mai Anh's portfolio works like a Super Mario adventure: click any green pipe below to send the character running in and explore each section, or unlock everything for quick reading.",
         hudLabel: "Opened",
         p1: "Hero & Game",

@@ -389,16 +389,13 @@
           slot.className = "photo-slot";
           const canDelete = !IS_LOCKED && !ph.isStatic;
           slot.innerHTML = `
-            <img src="${ph.dataUrl}" alt="${info.role} (${idx + 1})" loading="lazy" decoding="async" />
-            <span class="photo-zoom-badge" aria-hidden="true">🔍</span>
-            ${canDelete ? `<button type="button" class="photo-del-btn" aria-label="Xóa ảnh ${idx + 1}">✕</button>` : ""}
+            <img src="${ph.dataUrl}" alt="${info.role}" loading="lazy" decoding="async" />
+            ${canDelete ? `<button type="button" class="photo-del-btn" aria-label="Xóa ảnh">✕</button>` : ""}
           `;
-          const openZoom = () => {
+          slot.querySelector("img").addEventListener("click", () => {
             Audio.playSfx("coin");
             openLightbox(photos, idx);
-          };
-          slot.querySelector("img").addEventListener("click", openZoom);
-          slot.querySelector(".photo-zoom-badge").addEventListener("click", openZoom);
+          });
           if (canDelete) {
             slot.querySelector(".photo-del-btn").addEventListener("click", async () => {
               Audio.playSfx("bump");
