@@ -389,19 +389,16 @@
           slot.className = "photo-slot";
           const canDelete = !IS_LOCKED && !ph.isStatic;
           slot.innerHTML = `
-            <img src="${ph.dataUrl}" alt="${info.role} - ${ph.name}" loading="lazy" decoding="async" />
-            <div class="photo-caption-bar">
-              <span class="photo-caption-name" title="${ph.name}">${ph.name}</span>
-              <span class="photo-zoom-hint" aria-hidden="true">🔍</span>
-            </div>
-            ${canDelete ? `<button type="button" class="photo-del-btn" aria-label="Xóa ảnh ${ph.name}">✕</button>` : ""}
+            <img src="${ph.dataUrl}" alt="${info.role} (${idx + 1})" loading="lazy" decoding="async" />
+            <span class="photo-zoom-badge" aria-hidden="true">🔍</span>
+            ${canDelete ? `<button type="button" class="photo-del-btn" aria-label="Xóa ảnh ${idx + 1}">✕</button>` : ""}
           `;
           const openZoom = () => {
             Audio.playSfx("coin");
             openLightbox(photos, idx);
           };
           slot.querySelector("img").addEventListener("click", openZoom);
-          slot.querySelector(".photo-zoom-hint").addEventListener("click", openZoom);
+          slot.querySelector(".photo-zoom-badge").addEventListener("click", openZoom);
           if (canDelete) {
             slot.querySelector(".photo-del-btn").addEventListener("click", async () => {
               Audio.playSfx("bump");
@@ -459,9 +456,9 @@
     const item = state.lightboxItems[state.lightboxIndex];
     if (!item) return;
     document.getElementById("lightbox-img").src = item.dataUrl;
-    document.getElementById("lightbox-img").alt = item.name || "Ảnh kỷ niệm";
+    document.getElementById("lightbox-img").alt = `Ảnh ${state.lightboxIndex + 1}`;
     document.getElementById("lightbox-caption").textContent =
-      `${item.name || "Photo"} (${state.lightboxIndex + 1}/${state.lightboxItems.length})`;
+      `${state.lightboxIndex + 1} / ${state.lightboxItems.length}`;
   }
 
   async function renderCvModalContent() {
