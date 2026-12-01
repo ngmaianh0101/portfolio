@@ -1,0 +1,2193 @@
+/* ==========================================================================
+   SUPER MAI ANH BROS. — MARIO PORTFOLIO THEME (LIGHT OVERWORLD / DARK UNDERGROUND)
+   ========================================================================== */
+
+:root {
+  /* Overworld Day Palette */
+  --sky-top: #3b7be8;
+  --sky-bottom: #83c0ff;
+  --hill-color: #2ea443;
+  --hill-shadow: #1f7d30;
+  --ground-top: #3da341;
+  --ground-brick: #c84c0c;
+  --ground-brick-dark: #872b00;
+
+  --surface: #fff9eb;
+  --surface-alt: #ffefc9;
+  --surface-elevated: #ffffff;
+  --text-main: #181512;
+  --text-muted: #433a30;
+  --border-pixel: #181512;
+
+  --mario-red: #dc2626;
+  --mario-red-dark: #991b1b;
+  --mario-blue: #0369a1;
+  --mario-gold: #fbd000;
+  --mario-gold-dark: #ca8a04;
+  --mario-green: #15803d;
+  --mario-green-dark: #166534;
+
+  --hud-bg: rgba(15, 19, 32, 0.95);
+  --hud-text: #ffffff;
+  --shadow-pixel: 4px 4px 0px #181512;
+  --shadow-pixel-lg: 6px 6px 0px #181512;
+  --cloud-opacity: 0.9;
+  --stars-opacity: 0;
+}
+
+[data-theme="dark"] {
+  /* Mario Underground Cave (World 1-2) Palette */
+  --sky-top: #070919;
+  --sky-bottom: #111834;
+  --hill-color: #1a2c4e;
+  --hill-shadow: #0e1930;
+  --ground-top: #2660a4;
+  --ground-brick: #1d3557;
+  --ground-brick-dark: #0f1e36;
+
+  --surface: #131a2b;
+  --surface-alt: #1a2338;
+  --surface-elevated: #202b47;
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --border-pixel: #03050a;
+
+  --hud-bg: rgba(7, 10, 22, 0.97);
+  --shadow-pixel: 4px 4px 0px #02040a;
+  --shadow-pixel-lg: 6px 6px 0px #02040a;
+  --cloud-opacity: 0.16;
+  --stars-opacity: 1;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 128px;
+}
+
+body {
+  margin: 0;
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 65%, var(--sky-bottom) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.35s ease, color 0.25s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 1000;
+  background: var(--mario-gold);
+  color: #181512;
+  padding: 10px 14px;
+  font-weight: 800;
+  border: 3px solid #181512;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mario-gold);
+  outline-offset: 2px;
+}
+
+/* Pure ASCII Pixel Font ONLY (Never applied to Vietnamese text!) */
+.pixel-badge,
+.hud-name,
+.stat-value,
+.overlay-kicker,
+.brick-q,
+.q-cube,
+.arcade-btn {
+  font-family: "Press Start 2P", monospace;
+}
+
+/* Crisp Vietnamese-safe Arcade Display Font */
+.hud-world,
+.stat-label,
+.world-tag,
+.cabinet-title,
+.mario-btn,
+.stage-chip {
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* ==================== BACKGROUND SCENERY ==================== */
+.sky-scenery {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.stars-layer {
+  position: absolute;
+  inset: 0;
+  opacity: var(--stars-opacity);
+  transition: opacity 0.5s ease;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #fff 80%, transparent),
+    radial-gradient(2px 2px at 28% 36%, #fbd000 80%, transparent),
+    radial-gradient(2px 2px at 44% 12%, #fff 80%, transparent),
+    radial-gradient(3px 3px at 63% 28%, #9be7ff 80%, transparent),
+    radial-gradient(2px 2px at 78% 15%, #fff 80%, transparent),
+    radial-gradient(2px 2px at 89% 42%, #fbd000 80%, transparent),
+    radial-gradient(2px 2px at 19% 62%, #fff 80%, transparent),
+    radial-gradient(2px 2px at 54% 52%, #fff 80%, transparent);
+  animation: twinkle 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: calc(var(--stars-opacity) * 0.55); }
+  100% { opacity: var(--stars-opacity); }
+}
+
+.cloud {
+  position: absolute;
+  width: 110px;
+  height: 36px;
+  background: #ffffff;
+  border-radius: 999px;
+  opacity: var(--cloud-opacity);
+  box-shadow:
+    22px -18px 0 6px #ffffff,
+    54px -12px 0 2px #ffffff,
+    0 6px 0 rgba(0, 0, 0, 0.08);
+  animation: driftCloud linear infinite;
+}
+
+.cloud-1 { top: 14%; left: -160px; animation-duration: 38s; }
+.cloud-2 { top: 27%; left: -220px; transform: scale(0.8); animation-duration: 52s; animation-delay: -18s; }
+.cloud-3 { top: 44%; left: -180px; transform: scale(1.1); animation-duration: 45s; animation-delay: -9s; }
+
+@keyframes driftCloud {
+  from { transform: translateX(-160px); }
+  to { transform: translateX(calc(100vw + 260px)); }
+}
+
+.distant-hills {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 180px;
+  background:
+    radial-gradient(circle at 12% 100%, var(--hill-color) 0 110px, transparent 111px),
+    radial-gradient(circle at 38% 100%, var(--hill-shadow) 0 150px, transparent 151px),
+    radial-gradient(circle at 70% 100%, var(--hill-color) 0 130px, transparent 131px),
+    radial-gradient(circle at 92% 100%, var(--hill-shadow) 0 105px, transparent 106px);
+  opacity: 0.72;
+}
+
+/* ==================== FX PARTICLES LAYER ==================== */
+#fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.fx-popup {
+  position: fixed;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: #fbd000;
+  text-shadow: 2px 2px 0 #181512, -1px -1px 0 #181512;
+  pointer-events: none;
+  animation: floatScore 0.9s ease-out forwards;
+  white-space: nowrap;
+}
+
+.fx-spark {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #181512;
+  pointer-events: none;
+  animation: sparkBurst 0.65s ease-out forwards;
+}
+
+@keyframes floatScore {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+  40% { opacity: 1; transform: translate(-50%, -26px) scale(1.1); }
+  100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
+}
+
+@keyframes sparkBurst {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(180deg) scale(0.4); }
+}
+
+/* ==================== STICKY MARIO HUD ==================== */
+.mario-hud {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--hud-bg);
+  color: var(--hud-text);
+  border-bottom: 4px solid var(--border-pixel);
+  backdrop-filter: blur(8px);
+}
+
+.hud-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hud-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.pixel-badge {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--mario-red);
+  border: 3px solid #fff;
+  box-shadow: 2px 2px 0 #000;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  animation: badgeBob 2.2s ease-in-out infinite;
+}
+
+@keyframes badgeBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.hud-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hud-name {
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+}
+
+.hud-world {
+  font-size: 0.72rem;
+  color: var(--mario-gold);
+}
+
+.hud-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: #dbeafe;
+}
+
+.stat-value {
+  font-size: 0.65rem;
+  color: #ffffff;
+}
+
+.mini-coin {
+  width: 14px;
+  height: 18px;
+  background: var(--mario-gold);
+  border: 2px solid #000;
+  border-radius: 50%;
+  box-shadow: inset -2px 0 0 var(--mario-gold-dark);
+  animation: coinSpin 1.2s ease-in-out infinite;
+}
+
+@keyframes coinSpin {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.35); }
+}
+
+.hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  background: #2b3248;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.2s ease;
+}
+
+.hud-btn:hover {
+  transform: translateY(-2px);
+  background: #3b4564;
+}
+
+.hud-btn:active {
+  transform: translateY(1px);
+}
+
+.hud-btn-cv {
+  background: #0f766e;
+  border-color: #99f6e4;
+}
+
+.hud-btn-star {
+  background: #92400e;
+  border-color: var(--mario-gold);
+}
+
+.hud-btn-star.active {
+  background: var(--mario-green);
+}
+
+.hud-btn-lang {
+  background: var(--mario-blue);
+}
+
+/* World Map Nav */
+.world-nav {
+  background: rgba(0, 0, 0, 0.35);
+  border-top: 2px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 12px;
+}
+
+.world-track {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.world-track::-webkit-scrollbar {
+  display: none;
+}
+
+.world-node {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.world-node.unlocked {
+  border-color: var(--mario-gold);
+  color: #ffffff;
+  background: rgba(251, 208, 0, 0.18);
+}
+
+.world-node.cleared {
+  border-color: #4ade80;
+  background: rgba(21, 128, 61, 0.45);
+}
+
+.world-node.active {
+  background: var(--mario-red);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+/* ==================== LAYOUT & MARIO PANELS ==================== */
+main {
+  position: relative;
+  z-index: 2;
+}
+
+.world-section {
+  position: relative;
+  padding: 40px 16px 24px;
+}
+
+.section-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.mario-panel {
+  background: var(--surface);
+  border: 4px solid var(--border-pixel);
+  border-radius: 14px;
+  box-shadow: var(--shadow-pixel-lg);
+  padding: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.world-tag {
+  display: inline-block;
+  background: var(--mario-red);
+  color: #ffffff;
+  border: 3px solid var(--border-pixel);
+  box-shadow: 3px 3px 0 var(--border-pixel);
+  padding: 5px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 2px 3px 0 #181512, -1px -1px 0 #181512;
+}
+
+.section-subtitle {
+  margin: 0 auto;
+  max-width: 720px;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.55);
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+/* Lock Curtain for Challenge Progression */
+.lock-curtain {
+  display: none;
+}
+
+.world-locked .section-content {
+  filter: blur(6px) grayscale(0.45);
+  opacity: 0.42;
+  pointer-events: none;
+  user-select: none;
+  max-height: 260px;
+  overflow: hidden;
+}
+
+.world-locked .lock-curtain {
+  display: flex;
+  position: relative;
+  z-index: 10;
+  justify-content: center;
+  margin-bottom: -100px;
+}
+
+.lock-box {
+  background: var(--surface);
+  border: 4px solid var(--border-pixel);
+  box-shadow: var(--shadow-pixel-lg);
+  border-radius: 14px;
+  padding: 22px 24px;
+  text-align: center;
+  max-width: 520px;
+  animation: gentleBounce 2.4s ease-in-out infinite;
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.lock-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.lock-box h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.lock-box p {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+/* ==================== BUTTONS ==================== */
+.mario-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  text-decoration: none;
+  color: #ffffff;
+  background: var(--mario-blue);
+  border: 3px solid var(--border-pixel);
+  border-radius: 10px;
+  box-shadow: var(--shadow-pixel);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+  max-width: 100%;
+  text-align: center;
+}
+
+.mario-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--border-pixel);
+  filter: brightness(1.06);
+}
+
+.mario-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--border-pixel);
+}
+
+.mario-btn-primary { background: var(--mario-red); }
+.mario-btn-gold { background: var(--mario-gold); color: #181512; }
+.mario-btn-green { background: var(--mario-green); }
+.mario-btn-small { padding: 8px 12px; font-size: 0.82rem; }
+
+/* ==================== GAME INTRO / WARP PIPE HUB (HIEP-2 INSPIRED) ==================== */
+.intro-stage {
+  position: relative;
+  padding: 28px 16px 14px;
+}
+
+.intro-hub-card {
+  background: var(--surface);
+  padding: 26px;
+}
+
+.intro-hub-head {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 20px;
+}
+
+.intro-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--mario-red);
+}
+
+[data-theme="dark"] .intro-eyebrow {
+  color: var(--mario-gold);
+}
+
+.intro-eyebrow .world-tag {
+  margin-bottom: 0;
+}
+
+.intro-hub-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.18;
+}
+
+.intro-hub-desc {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 0.98rem;
+}
+
+.intro-arena-box {
+  position: relative;
+  background: #0f172a;
+  border: 4px solid var(--border-pixel);
+  border-radius: 14px;
+  box-shadow: var(--shadow-pixel);
+  padding: 14px;
+  margin-bottom: 18px;
+}
+
+#intro-arena-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  border: 3px solid #000000;
+  background: #3b7be8;
+  image-rendering: pixelated;
+  margin-bottom: 14px;
+}
+
+.intro-hud-pill {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #ffffff;
+  border: 2px solid var(--mario-gold);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.intro-hud-pill strong {
+  color: var(--mario-gold);
+  font-size: 0.95rem;
+}
+
+.intro-pipes-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.intro-pipe-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 12px;
+  background: #1e293b;
+  color: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #000000;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  position: relative;
+  transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.intro-pipe-btn:hover {
+  transform: translateY(-4px);
+  background: #15803d;
+  border-color: var(--mario-gold);
+}
+
+.intro-pipe-btn.is-open {
+  background: #14532d;
+  border-color: #4ade80;
+}
+
+.intro-pipe-btn.is-running {
+  background: var(--mario-red);
+  border-color: var(--mario-gold);
+}
+
+.pipe-num {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--mario-gold);
+  letter-spacing: 0.04em;
+}
+
+.pipe-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.25;
+  padding-right: 18px;
+}
+
+.pipe-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 0.82rem;
+}
+
+.intro-arena-hint {
+  margin: 10px 0 0;
+  text-align: center;
+  color: #cbd5e1;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.intro-menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.intro-start-btn {
+  padding: 12px 20px;
+  font-size: 0.96rem;
+}
+
+.blink-arrow {
+  animation: blinkDot 0.9s steps(2) infinite;
+}
+
+.intro-mini-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 3px solid var(--border-pixel);
+  box-shadow: var(--shadow-pixel);
+  background: var(--surface-elevated);
+  color: var(--text-main);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.intro-mini-toggle:hover {
+  background: var(--mario-gold);
+  color: #181512;
+}
+
+/* ==================== HERO & GAME CABINET ==================== */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.stage-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--mario-gold);
+  color: #181512;
+  border: 3px solid var(--border-pixel);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.78rem;
+  margin-bottom: 16px;
+}
+
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mario-red);
+  animation: blinkDot 1s steps(2) infinite;
+}
+
+@keyframes blinkDot {
+  50% { opacity: 0.2; }
+}
+
+.hero-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.avatar-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.avatar-frame {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 14px;
+  border: 4px solid var(--border-pixel);
+  background: linear-gradient(180deg, #60a5fa, #93c5fd);
+  box-shadow: var(--shadow-pixel);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-frame.has-photo {
+  width: auto;
+  height: auto;
+  max-width: 190px;
+  background: var(--surface-elevated);
+}
+
+.avatar-frame img {
+  width: auto;
+  height: auto;
+  max-width: 182px;
+  max-height: 240px;
+  object-fit: contain;
+  display: block;
+}
+
+.avatar-upload-btn {
+  background: var(--surface-elevated);
+  color: var(--text-main);
+  border: 2px solid var(--border-pixel);
+  box-shadow: 2px 2px 0 var(--border-pixel);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.avatar-upload-btn:hover {
+  transform: translateY(-1px);
+  background: var(--mario-gold);
+  color: #181512;
+}
+
+.hero-sub-edu {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+[data-theme="dark"] .hero-sub-edu {
+  color: var(--mario-gold);
+}
+
+.hero-name {
+  margin: 0 0 10px;
+  font-size: clamp(1.45rem, 2.8vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.hero-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-alt);
+  border: 3px solid var(--border-pixel);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.mushroom-icon {
+  animation: mushroomPop 1.8s ease-in-out infinite;
+}
+
+@keyframes mushroomPop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18) rotate(-6deg); }
+}
+
+.hero-tagline {
+  margin: 0 0 16px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  font-size: 0.97rem;
+}
+
+.hero-quick-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.fact-tag {
+  background: var(--surface-elevated);
+  border: 2px solid var(--border-pixel);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Playable Game Cabinet */
+.game-cabinet {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #171a26;
+  color: #ffffff;
+  padding: 16px;
+}
+
+.cabinet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.cabinet-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--mario-gold);
+}
+
+.led-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.cabinet-goal {
+  font-size: 0.84rem;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.canvas-wrap {
+  position: relative;
+  border: 4px solid #000000;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #3b7be8;
+  aspect-ratio: 640 / 300;
+}
+
+#mario-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 14, 28, 0.82);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  text-align: center;
+}
+
+.overlay-box {
+  max-width: 440px;
+}
+
+.overlay-kicker {
+  margin: 0 0 8px;
+  font-size: 0.62rem;
+  color: var(--mario-gold);
+}
+
+.overlay-box h2 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+.overlay-box p {
+  margin: 0 0 14px;
+  font-size: 0.86rem;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.arcade-controls {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dpad-group {
+  display: flex;
+  gap: 8px;
+}
+
+.arcade-btn {
+  min-width: 50px;
+  height: 44px;
+  background: #2d354c;
+  color: #ffffff;
+  border: 3px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  border-radius: 10px;
+  font-size: 0.68rem;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.arcade-btn:active,
+.arcade-btn.pressed {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000000;
+  background: var(--mario-red);
+}
+
+.arcade-jump {
+  padding: 0 14px;
+  background: var(--mario-red);
+}
+
+.arcade-hint {
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  text-align: center;
+}
+
+/* Stage Gate Banner */
+.stage-gate-bar {
+  margin-top: 20px;
+  background: var(--surface-alt);
+  border: 4px solid var(--border-pixel);
+  border-radius: 12px;
+  box-shadow: var(--shadow-pixel);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.stage-gate-bar.stage-cleared {
+  border-color: var(--mario-green);
+}
+
+.gate-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  flex: 1 1 240px;
+}
+
+.gate-pipe {
+  font-size: 1.35rem;
+  animation: badgeBob 1.6s ease-in-out infinite;
+}
+
+/* ==================== ABOUT ==================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 20px;
+}
+
+.npc-speech-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.about-quote {
+  margin: 0 0 18px;
+  padding: 16px;
+  background: var(--surface-elevated);
+  border-left: 6px solid var(--mario-red);
+  border-radius: 8px;
+  line-height: 1.75;
+  font-size: 0.98rem;
+}
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.highlight-brick {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface-alt);
+  border: 3px solid var(--border-pixel);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  transition: transform 0.15s ease;
+}
+
+.highlight-brick:hover {
+  transform: translateY(-4px);
+}
+
+.brick-q {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--mario-gold);
+  color: #181512;
+  border: 3px solid var(--border-pixel);
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+
+.brick-copy {
+  display: block;
+}
+
+.highlight-brick strong {
+  display: block;
+  font-size: 0.88rem;
+  margin-bottom: 3px;
+}
+
+.brick-desc {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.panel-heading {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.stat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.stat-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--surface-elevated);
+  border: 2px solid var(--border-pixel);
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.stat-list span {
+  color: var(--text-muted);
+}
+
+/* ==================== EDUCATION ==================== */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.edu-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.edu-card:hover {
+  transform: translateY(-4px);
+}
+
+.edu-badge {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  background: var(--mario-gold);
+  border: 3px solid var(--border-pixel);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--border-pixel);
+}
+
+.edu-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.edu-card p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ==================== SKILLS (? BLOCKS) ==================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.skill-block-card {
+  position: relative;
+  background: var(--surface);
+  border: 4px solid var(--border-pixel);
+  border-radius: 14px;
+  box-shadow: var(--shadow-pixel);
+  padding: 18px;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.2s ease;
+  overflow: hidden;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+}
+
+.skill-block-card:hover {
+  transform: translateY(-5px);
+}
+
+.skill-block-card.bumped {
+  animation: blockBump 0.32s ease;
+}
+
+@keyframes blockBump {
+  0% { transform: translateY(0); }
+  45% { transform: translateY(-14px); }
+  100% { transform: translateY(0); }
+}
+
+.skill-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.q-cube {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #ffe24a, #e8a700);
+  border: 3px solid var(--border-pixel);
+  border-radius: 8px;
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.18);
+  font-size: 1rem;
+  color: #181512;
+}
+
+.skill-block-card.activated .q-cube {
+  background: var(--mario-green);
+  color: #ffffff;
+}
+
+.skill-head h3 {
+  margin: 0;
+  font-size: 1.04rem;
+}
+
+.skill-evidence {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.skill-power-pill {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  background: var(--surface-alt);
+  border: 2px solid var(--border-pixel);
+  border-radius: 999px;
+}
+
+.channel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.channel-chip {
+  padding: 8px 13px;
+  background: var(--surface-elevated);
+  border: 3px solid var(--border-pixel);
+  border-radius: 999px;
+  font-family: inherit;
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.channel-chip:hover {
+  transform: translateY(-3px) rotate(-1deg);
+  background: var(--mario-gold);
+  color: #181512;
+}
+
+/* ==================== EXPERIENCE TIMELINE & MULTI-PHOTO SLOTS ==================== */
+.exp-timeline {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  padding-left: 28px;
+}
+
+.exp-timeline::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  bottom: 12px;
+  width: 6px;
+  background: var(--mario-green);
+  border: 2px solid var(--border-pixel);
+  border-radius: 999px;
+}
+
+.exp-card {
+  position: relative;
+  background: var(--surface);
+  border: 4px solid var(--border-pixel);
+  border-radius: 14px;
+  box-shadow: var(--shadow-pixel-lg);
+  padding: 20px;
+}
+
+.exp-card::before {
+  content: "★";
+  position: absolute;
+  left: -32px;
+  top: 22px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  background: var(--mario-gold);
+  color: #181512;
+  border: 3px solid var(--border-pixel);
+  border-radius: 50%;
+  font-size: 0.8rem;
+}
+
+.exp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.exp-role {
+  margin: 0 0 4px;
+  font-size: 1.12rem;
+}
+
+.exp-org {
+  margin: 0;
+  font-weight: 700;
+  color: var(--mario-blue);
+}
+
+[data-theme="dark"] .exp-org {
+  color: #7dd3fc;
+}
+
+.exp-date {
+  background: var(--mario-red);
+  color: #ffffff;
+  border: 2px solid var(--border-pixel);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.exp-bullets {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* Multi-Photo Gallery Area Inside Each Experience */
+.exp-gallery-box {
+  background: var(--surface-alt);
+  border: 3px dashed var(--border-pixel);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.exp-gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.exp-gallery-title {
+  font-weight: 800;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exp-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.exp-photo-grid[data-photo-count="1"] {
+  grid-template-columns: minmax(260px, 520px) minmax(200px, 1fr);
+}
+
+.photo-slot {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid var(--border-pixel);
+  background: #0f172a;
+  box-shadow: 3px 3px 0 var(--border-pixel);
+  display: flex;
+  flex-direction: column;
+}
+
+.photo-slot img {
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  display: block;
+  background: #0f172a;
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+.photo-slot:hover img {
+  transform: scale(1.02);
+}
+
+.photo-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--surface);
+  color: var(--text-main);
+  border-top: 2px solid var(--border-pixel);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.photo-caption-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.photo-zoom-hint {
+  color: var(--mario-blue);
+  flex-shrink: 0;
+  cursor: zoom-in;
+}
+
+[data-theme="dark"] .photo-zoom-hint {
+  color: var(--mario-gold);
+}
+
+.photo-del-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #000000;
+  background: var(--mario-red);
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.photo-empty-slot {
+  min-height: 190px;
+  border-radius: 12px;
+  border: 3px dashed var(--text-muted);
+  background: rgba(255, 255, 255, 0.48);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+[data-theme="dark"] .photo-empty-slot {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.photo-empty-slot:hover {
+  transform: translateY(-3px);
+  border-color: var(--mario-red);
+  color: var(--text-main);
+}
+
+/* ==================== CONTACT ==================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 20px;
+}
+
+.contact-items {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.contact-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface-elevated);
+  border: 3px solid var(--border-pixel);
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+  word-break: break-word;
+}
+
+.contact-tile:hover {
+  transform: translateX(6px);
+}
+
+.tile-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.contact-tile small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
+.castle-flag-box {
+  background: var(--surface-alt);
+  border: 3px solid var(--border-pixel);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.castle-art {
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+}
+
+.castle-flag-box p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 3px solid var(--border-pixel);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--surface-elevated);
+  color: var(--text-main);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.form-feedback {
+  margin: 10px 0 0;
+  font-weight: 700;
+  color: var(--mario-green);
+}
+
+[data-theme="dark"] .form-feedback {
+  color: #4ade80;
+}
+
+/* ==================== GROUND & FOOTER ==================== */
+.ground-strip {
+  position: relative;
+  z-index: 2;
+  height: 36px;
+  margin-top: 30px;
+  border-top: 8px solid var(--ground-top);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--ground-brick) 0 34px,
+      var(--ground-brick-dark) 34px 38px
+    );
+}
+
+.mario-footer {
+  position: relative;
+  z-index: 2;
+  background: var(--ground-brick-dark);
+  color: #ffffff;
+  text-align: center;
+  padding: 18px 16px 26px;
+}
+
+.mario-footer p {
+  margin: 4px 0;
+}
+
+.footer-hint {
+  font-size: 0.84rem;
+  opacity: 0.92;
+}
+
+/* ==================== MODALS & VISUAL CV VIEWER ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(0, 0, 0, 0.8);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 3px solid var(--border-pixel);
+  background: var(--mario-red);
+  color: #ffffff;
+  font-weight: 900;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.lightbox-card img {
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #0f172a;
+}
+
+.lightbox-footer {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.cv-modal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-right: 46px;
+  margin-bottom: 14px;
+}
+
+.cv-modal-toolbar h3 {
+  margin: 0;
+}
+
+.cv-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cv-uploaded-viewer iframe,
+.cv-uploaded-viewer img {
+  width: 100%;
+  min-height: 70vh;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  object-fit: contain;
+}
+
+/* Authentic 2-column Visual CV Layout matching Mai Anh's CV */
+.cv-visual-sheet {
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 8px;
+  border: 2px solid #cbd5e1;
+  overflow: hidden;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+
+.cv-header-banner {
+  background: #22303e;
+  color: #ffffff;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cv-photo-circle {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #334155;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+.cv-photo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cv-header-banner h2 {
+  margin: 0 0 4px;
+  font-size: 1.65rem;
+  letter-spacing: 0.04em;
+}
+
+.cv-header-banner p {
+  margin: 0;
+  color: #cbd5e1;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.cv-columns {
+  display: grid;
+  grid-template-columns: 0.85fr 1.65fr;
+}
+
+.cv-sidebar {
+  background: #e2e8f0;
+  padding: 20px;
+  font-size: 0.86rem;
+}
+
+.cv-sidebar h4,
+.cv-main-col h4 {
+  margin: 0 0 8px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #22303e;
+  color: #22303e;
+  text-transform: uppercase;
+  font-size: 0.92rem;
+}
+
+.cv-sidebar section + section,
+.cv-main-col section + section {
+  margin-top: 18px;
+}
+
+.cv-sidebar ul,
+.cv-main-col ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.cv-sidebar li,
+.cv-main-col li {
+  margin-bottom: 5px;
+  line-height: 1.45;
+}
+
+.cv-main-col {
+  padding: 20px 24px;
+  font-size: 0.88rem;
+}
+
+.cv-exp-item {
+  margin-top: 12px;
+}
+
+.cv-exp-item strong {
+  color: #0f172a;
+}
+
+/* ==================== RESPONSIVE (INCLUDING STRICT 375px MOBILE) ==================== */
+@media (max-width: 980px) {
+  .intro-pipes-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero-grid,
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  html {
+    scroll-padding-top: 152px;
+  }
+
+  .hud-inner {
+    padding: 8px 12px;
+  }
+
+  .hud-stats {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .btn-text {
+    display: none;
+  }
+
+  .hud-btn-cv .btn-text,
+  .hud-btn-star .btn-text,
+  .hud-btn-lang span:last-child {
+    display: inline;
+  }
+
+  .hero-profile-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-highlights,
+  .skills-grid,
+  .edu-grid,
+  .cv-columns,
+  .exp-photo-grid,
+  .exp-photo-grid[data-photo-count="1"] {
+    grid-template-columns: 1fr;
+  }
+
+  .arcade-hint {
+    display: none;
+  }
+
+  .exp-timeline {
+    padding-left: 20px;
+  }
+
+  .exp-card::before {
+    left: -25px;
+  }
+}
+
+@media (max-width: 420px) {
+  .world-section {
+    padding: 26px 10px 18px;
+  }
+
+  .mario-panel {
+    padding: 15px;
+    border-width: 3px;
+  }
+
+  .hud-inner {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .hud-name {
+    font-size: 0.62rem;
+  }
+
+  .hud-world {
+    font-size: 0.68rem;
+  }
+
+  .hud-btn {
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+
+  .stat-pill {
+    padding: 5px 7px;
+    gap: 4px;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+  }
+
+  .stat-value {
+    font-size: 0.56rem;
+  }
+
+  .hero-name {
+    font-size: 1.38rem;
+  }
+
+  .hero-role-badge {
+    font-size: 0.78rem;
+    padding: 5px 10px;
+  }
+
+  .hero-actions .mario-btn,
+  .stage-gate-bar .mario-btn,
+  .form-actions .mario-btn {
+    width: 100%;
+  }
+
+  .mario-btn {
+    font-size: 0.84rem;
+    padding: 10px 12px;
+  }
+
+  .stat-list li {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .exp-timeline {
+    padding-left: 16px;
+  }
+
+  .exp-card {
+    padding: 14px;
+  }
+
+  .exp-card::before {
+    left: -21px;
+    width: 22px;
+    height: 22px;
+    font-size: 0.7rem;
+  }
+
+  .exp-photo-grid,
+  .exp-photo-grid[data-photo-count="1"] {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .photo-empty-slot {
+    min-height: 150px;
+  }
+
+  .intro-pipes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .intro-hud-pill {
+    position: static;
+    margin-bottom: 10px;
+  }
+
+  .intro-hub-card {
+    padding: 16px 12px;
+  }
+
+  .intro-menu-actions .mario-btn,
+  .intro-mini-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cv-header-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 16px;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .stars-layer,
+  .pixel-badge,
+  .mini-coin,
+  .lock-box,
+  .mushroom-icon,
+  .gate-pipe,
+  .chip-dot {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Print Styles for CV Download / Save PDF */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #cv-modal,
+  #cv-modal * {
+    visibility: visible;
+  }
+
+  #cv-modal {
+    position: static;
+    background: none;
+    padding: 0;
+  }
+
+  .modal-card {
+    box-shadow: none;
+    border: none;
+    max-height: none;
+  }
+
+  .no-print,
+  .modal-close {
+    display: none !important;
+  }
+}

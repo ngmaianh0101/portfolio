@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Mai Anh | Marketing Intern Portfolio — Super Mario World</title>
+  <meta
+    name="description"
+    content="Portfolio cá nhân của Nguyễn Mai Anh — Sinh viên năm 2 ngành Digital Marketing, Trường Đại học Ngoại Thương Hà Nội, tìm kiếm vị trí Thực tập sinh Marketing."
+  />
+  <meta name="keywords" content="Nguyễn Mai Anh, Marketing Intern, Digital Marketing, Ngoại Thương, FTU, Portfolio, Content Creator, Marketing Associate" />
+  <meta name="author" content="Nguyễn Mai Anh" />
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nguyễn Mai Anh — Marketing Intern Portfolio" />
+  <meta
+    property="og:description"
+    content="Sinh viên năm 2 Digital Marketing (FTU Hà Nội) | Marketing Associate & Content Creator | IELTS 7.5. Khám phá hành trình qua các màn chơi Super Mario!"
+  />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:image" content="assets/og-preview.svg" />
+
+  <!-- Typography: Be Vietnam Pro for full Vietnamese diacritics + Press Start 2P for pure ASCII HUD accents -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Chuyển tới nội dung chính</a>
+
+  <!-- Floating Pixel Particles Overlay -->
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <!-- Background Animated Scenery -->
+  <div class="sky-scenery" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="stars-layer"></div>
+    <div class="distant-hills"></div>
+  </div>
+
+  <!-- Sticky Super Mario HUD Header -->
+  <header class="mario-hud">
+    <div class="hud-inner">
+      <div class="hud-brand">
+        <a href="#world-1" class="hud-logo" data-sfx="coin">
+          <span class="pixel-badge" aria-hidden="true">M</span>
+          <span class="hud-identity">
+            <span class="hud-name">MAI ANH</span>
+            <span class="hud-world" id="hud-world-label">WORLD 1-1</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- Game Stats HUD -->
+      <div class="hud-stats" aria-live="polite">
+        <div class="stat-pill">
+          <span class="stat-label" data-i18n="hud.score">ĐIỂM</span>
+          <span class="stat-value" id="hud-score">000000</span>
+        </div>
+        <div class="stat-pill">
+          <span class="mini-coin" aria-hidden="true"></span>
+          <span class="stat-value">×<span id="hud-coins">00</span></span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label" data-i18n="hud.stage">MÀN</span>
+          <span class="stat-value" id="hud-progress">1/6</span>
+        </div>
+      </div>
+
+      <!-- Interactive Controls -->
+      <div class="hud-controls">
+        <button
+          id="btn-hud-cv"
+          class="hud-btn hud-btn-cv"
+          type="button"
+          data-sfx="coin"
+          aria-label="Xem CV"
+        >
+          <span class="btn-icon" aria-hidden="true">📄</span>
+          <span class="btn-text" data-i18n="hud.cvBtn">CV</span>
+        </button>
+
+        <button
+          id="btn-unlock-all"
+          class="hud-btn hud-btn-star"
+          type="button"
+          data-sfx="powerup"
+          aria-pressed="false"
+        >
+          <span class="btn-icon" aria-hidden="true">★</span>
+          <span class="btn-text" data-i18n="hud.unlockAll">Mở nhanh</span>
+        </button>
+
+        <button
+          id="btn-bgm"
+          class="hud-btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Bật hoặc tắt nhạc nền"
+        >
+          <span class="btn-icon" id="bgm-icon" aria-hidden="true">🔇</span>
+          <span class="btn-text" id="bgm-label" data-i18n="hud.bgmOff">Nhạc: TẮT</span>
+        </button>
+
+        <button
+          id="btn-sfx"
+          class="hud-btn hud-btn-icon"
+          type="button"
+          aria-pressed="true"
+          aria-label="Bật hoặc tắt hiệu ứng âm thanh"
+        >
+          <span id="sfx-icon" aria-hidden="true">🔊</span>
+        </button>
+
+        <button
+          id="btn-theme"
+          class="hud-btn"
+          type="button"
+          aria-label="Chuyển chế độ sáng tối"
+        >
+          <span class="btn-icon" id="theme-icon" aria-hidden="true">🌙</span>
+          <span class="btn-text" id="theme-label" data-i18n="hud.themeDark">Hang Tối</span>
+        </button>
+
+        <button
+          id="btn-lang"
+          class="hud-btn hud-btn-lang"
+          type="button"
+          aria-label="Đổi ngôn ngữ Tiếng Việt hoặc English"
+        >
+          <span id="lang-flag" aria-hidden="true">🇻🇳</span>
+          <span id="lang-code">VI / EN</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- World Map Progress Bar / Section Nav -->
+    <nav class="world-nav" aria-label="Điều hướng các màn chơi Portfolio">
+      <div class="world-track" id="world-track"></div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== GAME INTRO / WARP PIPE HUB (INSPIRED BY #HIEP-2) ==================== -->
+    <section id="game-intro" class="intro-stage" aria-labelledby="intro-title">
+      <div class="section-shell intro-shell">
+        <div class="intro-hub-card mario-panel">
+          <div class="intro-hub-head">
+            <p class="intro-eyebrow">
+              <span class="world-tag">WORLD 0 • START HUB</span>
+              <span data-i18n="intro.kicker">CHUẨN BỊ VÀO GAME</span>
+            </p>
+            <h1 id="intro-title" class="intro-hub-title" data-i18n="intro.title">
+              Chọn ống xanh, vượt thử thách, mở hồ sơ
+            </h1>
+            <p class="intro-hub-desc" data-i18n="intro.subtitle">
+              Portfolio của Nguyễn Mai Anh được thiết kế như một hành trình Super Mario: bấm vào từng ống xanh bên dưới để điều khiển nhân vật nhảy vào khám phá từng phần hồ sơ, hoặc mở khóa toàn bộ để xem nhanh.
+            </p>
+          </div>
+
+          <!-- Interactive Mario Pipe Arena (Hiep-2 style selector) -->
+          <div class="intro-arena-box">
+            <canvas id="intro-arena-canvas" width="900" height="240" aria-label="Sân chơi Intro chọn màn Super Mario"></canvas>
+            <div class="intro-hud-pill" aria-live="polite">
+              <span data-i18n="intro.hudLabel">Đã mở</span>
+              <strong id="intro-open-count">1</strong>
+              <span>/ 6</span>
+            </div>
+
+            <div class="intro-pipes-grid" id="intro-pipes-grid">
+              <button type="button" class="intro-pipe-btn" data-intro-pipe="0" data-target="world-1">
+                <span class="pipe-num">WORLD 1-1</span>
+                <span class="pipe-name" data-i18n="intro.p1">Hồ sơ & Game</span>
+                <span class="pipe-badge">▶</span>
+              </button>
+              <button type="button" class="intro-pipe-btn" data-intro-pipe="1" data-target="world-2">
+                <span class="pipe-num">WORLD 1-2</span>
+                <span class="pipe-name" data-i18n="intro.p2">Giới thiệu</span>
+                <span class="pipe-badge">🔒</span>
+              </button>
+              <button type="button" class="intro-pipe-btn" data-intro-pipe="2" data-target="world-3">
+                <span class="pipe-num">WORLD 1-3</span>
+                <span class="pipe-name" data-i18n="intro.p3">Học vấn</span>
+                <span class="pipe-badge">🔒</span>
+              </button>
+              <button type="button" class="intro-pipe-btn" data-intro-pipe="3" data-target="world-4">
+                <span class="pipe-num">WORLD 1-4</span>
+                <span class="pipe-name" data-i18n="intro.p4">Kỹ năng</span>
+                <span class="pipe-badge">🔒</span>
+              </button>
+              <button type="button" class="intro-pipe-btn" data-intro-pipe="4" data-target="world-5">
+                <span class="pipe-num">WORLD 1-5</span>
+                <span class="pipe-name" data-i18n="intro.p5">Kinh nghiệm</span>
+                <span class="pipe-badge">🔒</span>
+              </button>
+              <button type="button" class="intro-pipe-btn" data-intro-pipe="5" data-target="world-6">
+                <span class="pipe-num">WORLD 1-6</span>
+                <span class="pipe-name" data-i18n="intro.p6">Liên hệ</span>
+                <span class="pipe-badge">🔒</span>
+              </button>
+            </div>
+            <p class="intro-arena-hint" data-i18n="intro.arenaHint">
+              Bấm vào một màn chơi để nhân vật nhảy vào ống xanh • Hoặc dùng các nút bên dưới
+            </p>
+          </div>
+
+          <div class="intro-menu-actions">
+            <button type="button" id="btn-intro-start" class="mario-btn mario-btn-primary intro-start-btn" data-sfx="powerup">
+              <span class="blink-arrow" aria-hidden="true">▶</span>
+              <span data-i18n="intro.startBtn">Bắt đầu từ World 1-1 (Hero)</span>
+            </button>
+            <button type="button" id="btn-intro-quick" class="mario-btn mario-btn-gold" data-sfx="coin">
+              <span aria-hidden="true">★</span>
+              <span data-i18n="intro.quickBtn">Mở khóa tất cả & Đọc nhanh</span>
+            </button>
+            <button type="button" id="btn-intro-cv" class="mario-btn mario-btn-green" data-sfx="coin">
+              <span aria-hidden="true">📄</span>
+              <span data-i18n="intro.cvBtn">Xem CV trực tiếp</span>
+            </button>
+            <button type="button" id="btn-intro-bgm" class="intro-mini-toggle" data-sfx="coin">
+              <span aria-hidden="true">🎵</span>
+              <span id="intro-bgm-text" data-i18n="intro.bgmToggle">Bật nhạc nền 8-bit</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORLD 1-1: HERO ==================== -->
+    <section id="world-1" class="world-section world-unlocked" data-stage="0" aria-labelledby="hero-heading">
+      <div class="section-shell hero-shell">
+        <div class="hero-grid">
+          <div class="hero-card mario-panel">
+            <div class="stage-chip">
+              <span class="chip-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.badge">WORLD 1-1 • BẮT ĐẦU</span>
+            </div>
+
+            <div class="hero-profile-row">
+              <div class="avatar-column">
+                <div class="avatar-frame" id="hero-avatar-box">
+                  <canvas id="hero-avatar-canvas" width="96" height="96" role="img" aria-label="Avatar pixel của Nguyễn Mai Anh"></canvas>
+                  <img id="hero-photo-img" class="hidden" alt="Ảnh chân dung Nguyễn Mai Anh" loading="lazy" decoding="async" />
+                </div>
+                <label class="avatar-upload-btn">
+                  <input type="file" id="hero-photo-input" accept="image/*" class="sr-only" />
+                  <span data-i18n="hero.uploadPhoto">📷 Đổi ảnh đại diện</span>
+                </label>
+              </div>
+
+              <div class="hero-titles">
+                <p class="hero-sub-edu" data-i18n="hero.school">
+                  Sinh viên năm 2 ngành Digital Marketing • Trường Đại học Ngoại Thương Hà Nội
+                </p>
+                <h2 id="hero-heading" class="hero-name">NGUYỄN MAI ANH</h2>
+                <div class="hero-role-badge">
+                  <span class="mushroom-icon" aria-hidden="true">🍄</span>
+                  <span data-i18n="hero.role">THỰC TẬP SINH MARKETING</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="hero-tagline" data-i18n="hero.tagline">
+              Sinh viên năm 2 ngành Digital Marketing tại Trường Đại học Ngoại Thương Hà Nội, đang tìm kiếm vị trí Thực tập sinh Marketing để trau dồi kinh nghiệm và lan tỏa câu chuyện thương hiệu tới công chúng.
+            </p>
+
+            <div class="hero-quick-facts">
+              <span class="fact-tag">📍 Hai Bà Trưng, Hà Nội</span>
+              <span class="fact-tag">🎓 FTU • Digital Marketing</span>
+              <span class="fact-tag">🌐 IELTS 7.5</span>
+            </div>
+
+            <div class="hero-actions">
+              <button type="button" id="btn-start-adventure" class="mario-btn mario-btn-primary" data-sfx="powerup">
+                <span aria-hidden="true">▶</span>
+                <span data-i18n="hero.startBtn">Bắt đầu chơi & Khám phá</span>
+              </button>
+              <button type="button" id="btn-download-cv" class="mario-btn mario-btn-gold" data-sfx="coin">
+                <span aria-hidden="true">📄</span>
+                <span data-i18n="hero.downloadCv">Xem CV</span>
+              </button>
+              <a href="#world-6" class="mario-btn mario-btn-green" data-sfx="pipe">
+                <span aria-hidden="true">🟢</span>
+                <span data-i18n="hero.contactBtn">Liên hệ ngay</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Playable Mario Stage Widget -->
+          <div class="game-cabinet mario-panel">
+            <div class="cabinet-header">
+              <div class="cabinet-title">
+                <span class="led-dot" aria-hidden="true"></span>
+                <span id="game-stage-title">MÀN 1: KHỞI ĐỘNG</span>
+              </div>
+              <span class="cabinet-goal" id="game-stage-goal">Đập khối ? và nhảy vào ống xanh!</span>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas id="mario-canvas" width="640" height="300" aria-label="Trò chơi Super Mario mở khóa Portfolio"></canvas>
+              <div id="game-overlay" class="game-overlay">
+                <div class="overlay-box">
+                  <p class="overlay-kicker" id="overlay-kicker">SUPER MAI ANH BROS.</p>
+                  <h2 id="overlay-title" data-i18n="game.readyTitle">Sẵn sàng vượt thử thách?</h2>
+                  <p id="overlay-desc" data-i18n="game.readyDesc">
+                    Dùng phím mũi tên / A-D để chạy, Space / W để nhảy (hoặc nút trên màn hình). Qua mỗi thử thách độ khó tăng dần để mở phần tiếp theo!
+                  </p>
+                  <button type="button" id="btn-play-stage" class="mario-btn mario-btn-primary" data-sfx="powerup">
+                    <span aria-hidden="true">🎮</span>
+                    <span data-i18n="game.playBtn">Vào màn chơi!</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile & Mouse Arcade Controls -->
+            <div class="arcade-controls">
+              <div class="dpad-group">
+                <button type="button" class="arcade-btn" id="ctrl-left" aria-label="Di chuyển sang trái">◀</button>
+                <button type="button" class="arcade-btn" id="ctrl-right" aria-label="Di chuyển sang phải">▶</button>
+              </div>
+              <div class="arcade-hint" data-i18n="game.controlsHint">
+                ← → / A D: Di chuyển • Space / W: Nhảy
+              </div>
+              <button type="button" class="arcade-btn arcade-jump" id="ctrl-jump" aria-label="Nhảy lên">
+                JUMP ▲
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 1 Gate Banner -->
+        <div class="stage-gate-bar" data-gate-for="0">
+          <div class="gate-status">
+            <span class="gate-pipe" aria-hidden="true">🟢</span>
+            <span class="gate-msg" data-i18n="gate.stage0">
+              Vượt thử thách Màn 1 để mở khóa World 1-2 (Giới thiệu bản thân)!
+            </span>
+          </div>
+          <button type="button" class="mario-btn mario-btn-green btn-complete-challenge" data-stage-trigger="0">
+            <span data-i18n="gate.playNext">Chơi thử thách → Giới thiệu</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORLD 1-2: ABOUT ==================== -->
+    <section id="world-2" class="world-section world-locked" data-stage="1" aria-labelledby="about-heading">
+      <div class="section-shell">
+        <div class="section-header">
+          <span class="world-tag">WORLD 1-2</span>
+          <h2 id="about-heading" class="section-title" data-i18n="about.title">Giới thiệu bản thân</h2>
+          <p class="section-subtitle" data-i18n="about.subtitle">Câu chuyện nhân vật & Định hướng Thực tập sinh Marketing</p>
+        </div>
+
+        <div class="lock-curtain" data-lock-curtain="1">
+          <div class="lock-box">
+            <span class="lock-icon" aria-hidden="true">🔒</span>
+            <h3 data-i18n="lock.title">Màn chơi đang khóa!</h3>
+            <p data-i18n="lock.desc">Hoàn thành thử thách Mario của màn trước hoặc bấm nút bên dưới để vào chơi thử thách mở khóa.</p>
+            <button type="button" class="mario-btn mario-btn-primary btn-focus-game" data-unlock-stage="1" data-sfx="jump">
+              <span aria-hidden="true">🕹️</span>
+              <span data-i18n="lock.btn">Chơi thử thách để mở khóa</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-content">
+          <div class="about-grid">
+            <div class="mario-panel about-story-card">
+              <div class="npc-speech-header">
+                <span class="toad-badge" aria-hidden="true">🍄</span>
+                <strong data-i18n="about.cardTitle">Thông điệp từ Mai Anh</strong>
+              </div>
+              <blockquote class="about-quote" data-i18n="about.bio">
+                “Là một người ham học hỏi, có trách nhiệm và nhận thức được bản thân có năng lực liên quan tới lĩnh vực Truyền thông, Marketing, mình muốn tìm kiếm công việc để trau dồi kinh nghiệm và trải nghiệm của bản thân. Mình rất mong nhận được sự quan tâm của các công ty, doanh nghiệp có nhu cầu tìm nhân sự nhằm quảng bá hình ảnh, câu chuyện của thương hiệu tới công chúng.”
+              </blockquote>
+              <div class="about-highlights">
+                <button type="button" class="highlight-brick" data-sfx="coin">
+                  <span class="brick-q" aria-hidden="true">?</span>
+                  <span class="brick-copy">
+                    <strong data-i18n="about.h1Title">Chuyên ngành</strong>
+                    <span class="brick-desc" data-i18n="about.h1Desc">Digital Marketing (Năm 2) — ĐH Ngoại Thương Hà Nội</span>
+                  </span>
+                </button>
+                <button type="button" class="highlight-brick" data-sfx="coin">
+                  <span class="brick-q" aria-hidden="true">?</span>
+                  <span class="brick-copy">
+                    <strong data-i18n="about.h2Title">Mục tiêu</strong>
+                    <span class="brick-desc" data-i18n="about.h2Desc">Thực tập sinh Marketing — Quảng bá hình ảnh & câu chuyện thương hiệu</span>
+                  </span>
+                </button>
+                <button type="button" class="highlight-brick" data-sfx="coin">
+                  <span class="brick-q" aria-hidden="true">?</span>
+                  <span class="brick-copy">
+                    <strong data-i18n="about.h3Title">Ngoại ngữ</strong>
+                    <span class="brick-desc" data-i18n="about.h3Desc">IELTS 7.5 • MC song ngữ Tiếng Anh - Tiếng Việt</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mario-panel status-board">
+              <h3 class="panel-heading" data-i18n="about.statsHeading">CHỈ SỐ NHÂN VẬT (TỪ CV)</h3>
+              <ul class="stat-list">
+                <li>
+                  <span data-i18n="about.s1Label">Vị trí tìm kiếm</span>
+                  <strong data-i18n="about.s1Val">Thực tập sinh Marketing</strong>
+                </li>
+                <li>
+                  <span data-i18n="about.s2Label">Khu vực</span>
+                  <strong>Hai Bà Trưng, Hà Nội</strong>
+                </li>
+                <li>
+                  <span data-i18n="about.s3Label">Chứng chỉ tiếng Anh</span>
+                  <strong>IELTS 7.5</strong>
+                </li>
+                <li>
+                  <span data-i18n="about.s4Label">Kinh nghiệm trong CV</span>
+                  <strong data-i18n="about.s4Val">6 vai trò Truyền thông & Marketing</strong>
+                </li>
+                <li>
+                  <span data-i18n="about.s5Label">Kết quả ghi nhận trong CV</span>
+                  <strong data-i18n="about.s5Val">~70 leads/3 tuần • Video &gt;50.000 view</strong>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="stage-gate-bar" data-gate-for="1">
+            <div class="gate-status">
+              <span class="gate-pipe" aria-hidden="true">🟢</span>
+              <span class="gate-msg" data-i18n="gate.stage1">Vượt thử thách World 1-2 (có Goomba tuần tra) để mở khóa Học vấn!</span>
+            </div>
+            <button type="button" class="mario-btn mario-btn-green btn-complete-challenge" data-stage-trigger="1">
+              <span data-i18n="gate.playNext2">Chơi thử thách → Học vấn</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORLD 1-3: EDUCATION (NGAY SAU GIỚI THIỆU) ==================== -->
+    <section id="world-3" class="world-section world-locked" data-stage="2" aria-labelledby="edu-heading">
+      <div class="section-shell">
+        <div class="section-header">
+          <span class="world-tag">WORLD 1-3</span>
+          <h2 id="edu-heading" class="section-title" data-i18n="edu.title">Học vấn & Chứng chỉ</h2>
+          <p class="section-subtitle" data-i18n="edu.subtitle">Nền tảng đào tạo và năng lực ngoại ngữ</p>
+        </div>
+
+        <div class="lock-curtain" data-lock-curtain="2">
+          <div class="lock-box">
+            <span class="lock-icon" aria-hidden="true">🔒</span>
+            <h3 data-i18n="lock.title">Màn chơi đang khóa!</h3>
+            <p data-i18n="lock.desc">Hoàn thành thử thách Mario của màn trước hoặc bấm nút bên dưới để vào chơi thử thách mở khóa.</p>
+            <button type="button" class="mario-btn mario-btn-primary btn-focus-game" data-unlock-stage="2" data-sfx="jump">
+              <span aria-hidden="true">🕹️</span>
+              <span data-i18n="lock.btn">Chơi thử thách để mở khóa</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-content">
+          <div class="edu-grid" id="edu-grid"></div>
+
+          <div class="stage-gate-bar" data-gate-for="2">
+            <div class="gate-status">
+              <span class="gate-pipe" aria-hidden="true">🟢</span>
+              <span class="gate-msg" data-i18n="gate.stage2">Vượt thử thách World 1-3 (có hố nhảy & 2 Goomba) để mở khóa Kỹ năng!</span>
+            </div>
+            <button type="button" class="mario-btn mario-btn-green btn-complete-challenge" data-stage-trigger="2">
+              <span data-i18n="gate.playNext3">Chơi thử thách → Kỹ năng</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORLD 1-4: SKILLS ==================== -->
+    <section id="world-4" class="world-section world-locked" data-stage="3" aria-labelledby="skills-heading">
+      <div class="section-shell">
+        <div class="section-header">
+          <span class="world-tag">WORLD 1-4</span>
+          <h2 id="skills-heading" class="section-title" data-i18n="skills.title">Kỹ năng & Power-Ups</h2>
+          <p class="section-subtitle" data-i18n="skills.subtitle">Chạm vào từng khối ? để bật Power-Up kỹ năng từ CV!</p>
+        </div>
+
+        <div class="lock-curtain" data-lock-curtain="3">
+          <div class="lock-box">
+            <span class="lock-icon" aria-hidden="true">🔒</span>
+            <h3 data-i18n="lock.title">Màn chơi đang khóa!</h3>
+            <p data-i18n="lock.desc">Hoàn thành thử thách Mario của màn trước hoặc bấm nút bên dưới để vào chơi thử thách mở khóa.</p>
+            <button type="button" class="mario-btn mario-btn-primary btn-focus-game" data-unlock-stage="3" data-sfx="jump">
+              <span aria-hidden="true">🕹️</span>
+              <span data-i18n="lock.btn">Chơi thử thách để mở khóa</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-content">
+          <div class="skills-grid" id="skills-grid"></div>
+
+          <div class="mario-panel channels-bar">
+            <h3 class="panel-heading" data-i18n="skills.channelsTitle">Kênh & Hoạt động thực chiến (trích từ Kinh nghiệm trong CV)</h3>
+            <div class="channel-chips" id="channel-chips"></div>
+          </div>
+
+          <div class="stage-gate-bar" data-gate-for="3">
+            <div class="gate-status">
+              <span class="gate-pipe" aria-hidden="true">🟢</span>
+              <span class="gate-msg" data-i18n="gate.stage3">Vượt thử thách World 1-4 (sàn di chuyển & chướng ngại vật bay) để mở Kinh nghiệm!</span>
+            </div>
+            <button type="button" class="mario-btn mario-btn-green btn-complete-challenge" data-stage-trigger="3">
+              <span data-i18n="gate.playNext4">Chơi thử thách → Kinh nghiệm</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORLD 1-5: EXPERIENCE ==================== -->
+    <section id="world-5" class="world-section world-locked" data-stage="4" aria-labelledby="exp-heading">
+      <div class="section-shell">
+        <div class="section-header">
+          <span class="world-tag">WORLD 1-5</span>
+          <h2 id="exp-heading" class="section-title" data-i18n="exp.title">Kinh nghiệm làm việc (Timeline)</h2>
+          <p class="section-subtitle" data-i18n="exp.subtitle">
+            Mỗi kinh nghiệm đều có các ô trống để bạn thêm nhiều ảnh cùng lúc (tự động lưu & tối ưu dung lượng trên trình duyệt).
+          </p>
+        </div>
+
+        <div class="lock-curtain" data-lock-curtain="4">
+          <div class="lock-box">
+            <span class="lock-icon" aria-hidden="true">🔒</span>
+            <h3 data-i18n="lock.title">Màn chơi đang khóa!</h3>
+            <p data-i18n="lock.desc">Hoàn thành thử thách Mario của màn trước hoặc bấm nút bên dưới để vào chơi thử thách mở khóa.</p>
+            <button type="button" class="mario-btn mario-btn-primary btn-focus-game" data-unlock-stage="4" data-sfx="jump">
+              <span aria-hidden="true">🕹️</span>
+              <span data-i18n="lock.btn">Chơi thử thách để mở khóa</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-content">
+          <div class="exp-timeline" id="exp-timeline"></div>
+
+          <div class="stage-gate-bar" data-gate-for="4">
+            <div class="gate-status">
+              <span class="gate-pipe" aria-hidden="true">🏁</span>
+              <span class="gate-msg" data-i18n="gate.stage4">Chạm Cột Cờ cuối cùng (Màn thử thách cao nhất) để mở Lâu Đài Liên Hệ!</span>
+            </div>
+            <button type="button" class="mario-btn mario-btn-gold btn-complete-challenge" data-stage-trigger="4">
+              <span data-i18n="gate.playNext5">Thử thách cuối → Liên hệ 🏁</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORLD 1-6: CONTACT ==================== -->
+    <section id="world-6" class="world-section world-locked" data-stage="5" aria-labelledby="contact-heading">
+      <div class="section-shell">
+        <div class="section-header">
+          <span class="world-tag">WORLD 1-6 • CASTLE</span>
+          <h2 id="contact-heading" class="section-title" data-i18n="contact.title">Liên hệ & Kết nối</h2>
+          <p class="section-subtitle" data-i18n="contact.subtitle">Hoàn thành màn cuối! Kết nối với Mai Anh qua các kênh trong CV hoặc gửi tin nhắn.</p>
+        </div>
+
+        <div class="lock-curtain" data-lock-curtain="5">
+          <div class="lock-box">
+            <span class="lock-icon" aria-hidden="true">🏰</span>
+            <h3 data-i18n="lock.title">Lâu đài cuối đang khóa!</h3>
+            <p data-i18n="lock.desc">Hoàn thành thử thách World 1-5 để kéo cờ về đích và mở cổng Lâu Đài Liên Hệ.</p>
+            <button type="button" class="mario-btn mario-btn-primary btn-focus-game" data-unlock-stage="5" data-sfx="jump">
+              <span aria-hidden="true">🏁</span>
+              <span data-i18n="lock.btn">Chơi thử thách về đích</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-content">
+          <div class="contact-grid">
+            <div class="mario-panel contact-info-card">
+              <h3 class="panel-heading" data-i18n="contact.directHeading">Thông tin liên hệ (từ CV)</h3>
+              <div class="contact-items">
+                <a href="tel:0337811516" class="contact-tile" data-sfx="coin">
+                  <span class="tile-icon" aria-hidden="true">📞</span>
+                  <span>
+                    <small data-i18n="contact.phoneLabel">Số điện thoại</small>
+                    <strong>0337811516</strong>
+                  </span>
+                </a>
+                <a href="mailto:ngmaianh0101@gmail.com" class="contact-tile" data-sfx="coin">
+                  <span class="tile-icon" aria-hidden="true">✉️</span>
+                  <span>
+                    <small>Email</small>
+                    <strong>ngmaianh0101@gmail.com</strong>
+                  </span>
+                </a>
+                <div class="contact-tile" data-sfx="bump">
+                  <span class="tile-icon" aria-hidden="true">📍</span>
+                  <span>
+                    <small data-i18n="contact.locLabel">Địa chỉ</small>
+                    <strong>Hai Bà Trưng, Hà Nội</strong>
+                  </span>
+                </div>
+              </div>
+
+              <div class="castle-flag-box">
+                <div class="castle-art" aria-hidden="true">🏰 🚩 ⭐</div>
+                <p data-i18n="contact.readyMsg">
+                  Ham học hỏi, có trách nhiệm và sẵn sàng đồng hành cùng doanh nghiệp lan tỏa câu chuyện thương hiệu!
+                </p>
+              </div>
+            </div>
+
+            <form class="mario-panel contact-form" id="contact-form">
+              <h3 class="panel-heading" data-i18n="contact.formHeading">Gửi tin nhắn qua Warp Pipe</h3>
+              <div class="form-group">
+                <label for="sender-name" data-i18n="contact.nameLabel">Tên của bạn / Doanh nghiệp</label>
+                <input type="text" id="sender-name" required data-i18n-placeholder="contact.namePlaceholder" placeholder="VD: Anh Minh - HR Manager" />
+              </div>
+              <div class="form-group">
+                <label for="sender-email" data-i18n="contact.emailLabel">Email liên hệ lại</label>
+                <input type="email" id="sender-email" required data-i18n-placeholder="contact.emailPlaceholder" placeholder="hr@company.com" />
+              </div>
+              <div class="form-group">
+                <label for="sender-msg" data-i18n="contact.msgLabel">Lời nhắn</label>
+                <textarea id="sender-msg" rows="4" required data-i18n-placeholder="contact.msgPlaceholder" placeholder="Trao đổi về cơ hội Thực tập sinh Marketing..."></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="mario-btn mario-btn-primary" data-sfx="pipe">
+                  <span aria-hidden="true">🟢</span>
+                  <span data-i18n="contact.sendBtn">Mở Email & Gửi</span>
+                </button>
+                <button type="button" id="btn-copy-email" class="mario-btn mario-btn-gold" data-sfx="coin">
+                  <span aria-hidden="true">📋</span>
+                  <span data-i18n="contact.copyEmail">Copy Email</span>
+                </button>
+              </div>
+              <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ground Brick Border & Footer -->
+  <div class="ground-strip" aria-hidden="true"></div>
+  <footer class="mario-footer">
+    <div class="footer-inner">
+      <p>
+        <strong>NGUYỄN MAI ANH</strong> • <span data-i18n="footer.role">Portfolio Thực tập sinh Marketing</span> •
+        <span>Hai Bà Trưng, Hà Nội</span>
+      </p>
+      <p class="footer-hint" data-i18n="footer.hint">
+        Nội dung 100% bám sát CV • Ảnh & CV tải lên được lưu cục bộ trên trình duyệt.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox / Photo Viewer Modal -->
+  <div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="modal-card mario-panel lightbox-card">
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="Đóng khung xem ảnh">✕</button>
+      <img id="lightbox-img" src="" alt="" decoding="async" />
+      <div class="lightbox-footer">
+        <p id="lightbox-caption"></p>
+        <div class="lightbox-actions">
+          <button type="button" class="mario-btn mario-btn-small" id="lightbox-prev" aria-label="Ảnh trước">◀</button>
+          <button type="button" class="mario-btn mario-btn-small" id="lightbox-next" aria-label="Ảnh tiếp theo">▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive CV Viewer & PDF/Image Attachment Modal -->
+  <div id="cv-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <div class="modal-card mario-panel cv-modal-card">
+      <button type="button" class="modal-close" id="cv-modal-close" aria-label="Đóng cửa sổ CV">✕</button>
+      <div class="cv-modal-toolbar no-print">
+        <h3 id="cv-modal-title" data-i18n="cvModal.title">CV Chính Thức — Nguyễn Mai Anh</h3>
+        <div class="cv-toolbar-actions">
+          <label class="mario-btn mario-btn-small mario-btn-green">
+            <input type="file" id="cv-file-upload" accept=".pdf,image/*" class="sr-only" />
+            <span aria-hidden="true">📎</span>
+            <span data-i18n="cvModal.attachBtn">Gắn file CV (PDF/Ảnh)</span>
+          </label>
+          <button type="button" id="cv-file-reset" class="mario-btn mario-btn-small hidden" data-sfx="bump" data-i18n="cvModal.resetBtn">
+            Dùng CV chuẩn
+          </button>
+          <a id="cv-download-file-btn" class="mario-btn mario-btn-small mario-btn-gold hidden" download="CV_Nguyen_Mai_Anh">
+            <span aria-hidden="true">⬇</span>
+            <span data-i18n="cvModal.downloadFile">Tải file gốc</span>
+          </a>
+          <button type="button" id="btn-print-cv" class="mario-btn mario-btn-small mario-btn-gold" data-sfx="coin">
+            <span aria-hidden="true">🖨️</span>
+            <span data-i18n="cvModal.print">In / Lưu PDF</span>
+          </button>
+        </div>
+      </div>
+      <div id="cv-uploaded-viewer" class="cv-uploaded-viewer hidden"></div>
+      <div id="cv-printable-sheet" class="cv-visual-sheet"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
