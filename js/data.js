@@ -8,7 +8,7 @@ window.PORTFOLIO_LOCKED = true;
 window.PORTFOLIO_DATA = {
   // Optional static media paths inside assets/ if you want bundled photos/CV for all visitors
   staticMedia: {
-    avatar: "",
+    avatar: "assets/avatar.jpg",
     cvFile: null, // e.g. { name: "CV_Nguyen_Mai_Anh.pdf", type: "application/pdf", dataUrl: "assets/CV_Nguyen_Mai_Anh.pdf" }
     experiences: {
       "exp-isc": [],

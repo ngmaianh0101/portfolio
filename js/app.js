@@ -487,7 +487,7 @@
     dlBtn.classList.add("hidden");
 
     const isEn = state.lang === "en";
-    const avatarUrl = await Storage.getHeroAvatar();
+    const avatarUrl = (DATA.staticMedia && DATA.staticMedia.avatar) || (await Storage.getHeroAvatar());
     const avatarHtml = avatarUrl
       ? `<img src="${avatarUrl}" alt="Nguyễn Mai Anh" />`
       : `<span>MA</span>`;
