@@ -2,7 +2,23 @@
    CV-GROUNDED BILINGUAL DATA (VI / EN) — ZERO INVENTED INFORMATION
    ========================================================================== */
 
+// Set true to lock the UI in Read-Only mode (hides all upload/edit/delete controls for visitors)
+window.PORTFOLIO_LOCKED = true;
+
 window.PORTFOLIO_DATA = {
+  // Optional static media paths inside assets/ if you want bundled photos/CV for all visitors
+  staticMedia: {
+    avatar: "",
+    cvFile: null, // e.g. { name: "CV_Nguyen_Mai_Anh.pdf", type: "application/pdf", dataUrl: "assets/CV_Nguyen_Mai_Anh.pdf" }
+    experiences: {
+      "exp-isc": [],
+      "exp-tia19": [],
+      "exp-mc": [],
+      "exp-chao06": [],
+      "exp-peekabook": [],
+      "exp-emci": []
+    }
+  },
   profile: {
     name: "NGUYỄN MAI ANH",
     phone: "0337811516",
@@ -125,6 +141,7 @@ window.PORTFOLIO_DATA = {
       exp: {
         title: "Kinh nghiệm làm việc (Timeline)",
         subtitle: "Mỗi kinh nghiệm đều có các ô trống để bạn thêm nhiều ảnh cùng lúc (tự động lưu & tối ưu dung lượng trên trình duyệt).",
+        subtitleLocked: "Hành trình thực chiến Truyền thông, Marketing & Hoạt động ngoại khóa (từ CV).",
         galleryLabel: "Album ảnh kỷ niệm & sản phẩm",
         addPhotosBtn: "+ Thêm nhiều ảnh",
         emptySlotTitle: "Thêm ảnh",
@@ -151,7 +168,8 @@ window.PORTFOLIO_DATA = {
       },
       footer: {
         role: "Portfolio Thực tập sinh Marketing",
-        hint: "Nội dung 100% bám sát CV • Ảnh & CV tải lên được lưu cục bộ trên trình duyệt."
+        hint: "Nội dung 100% bám sát CV • Ảnh & CV tải lên được lưu cục bộ trên trình duyệt.",
+        hintLocked: "Nội dung 100% bám sát CV • Super Mario Interactive Portfolio"
       },
       cvModal: {
         title: "CV Chính Thức — Nguyễn Mai Anh",
@@ -275,6 +293,7 @@ window.PORTFOLIO_DATA = {
       exp: {
         title: "Experience Timeline",
         subtitle: "Every milestone includes dedicated multi-photo slots so you can upload multiple real photos (auto-saved & compressed locally).",
+        subtitleLocked: "Hands-on Communications, Marketing & Leadership journey (from CV).",
         galleryLabel: "Photo Album & Proof of Work",
         addPhotosBtn: "+ Add Multiple Photos",
         emptySlotTitle: "Add Photo",
@@ -301,7 +320,8 @@ window.PORTFOLIO_DATA = {
       },
       footer: {
         role: "Marketing Intern Portfolio",
-        hint: "100% CV-grounded content • Uploaded photos & CV files are saved locally in your browser."
+        hint: "100% CV-grounded content • Uploaded photos & CV files are saved locally in your browser.",
+        hintLocked: "100% CV-grounded content • Super Mario Interactive Portfolio"
       },
       cvModal: {
         title: "Official CV — Nguyen Mai Anh",

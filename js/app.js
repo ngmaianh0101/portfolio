@@ -6,6 +6,7 @@
   const DATA = window.PORTFOLIO_DATA;
   const Storage = window.PortfolioStorage;
   const Audio = window.MarioAudio;
+  const IS_LOCKED = Boolean(window.PORTFOLIO_LOCKED);
   const MAX_WORLD_INDEX = 5; // 6 worlds total: 0..5
 
   const state = {
@@ -99,7 +100,14 @@
     if (metaDesc) metaDesc.setAttribute("content", t.metaDesc);
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const val = getByPath(t, el.getAttribute("data-i18n"));
+      const key = el.getAttribute("data-i18n");
+      const effectiveKey =
+        IS_LOCKED && key === "exp.subtitle"
+          ? "exp.subtitleLocked"
+          : IS_LOCKED && key === "footer.hint"
+            ? "footer.hintLocked"
+            : key;
+      const val = getByPath(t, effectiveKey);
       if (typeof val === "string") el.textContent = val;
     });
 
@@ -321,17 +329,26 @@
     const timeline = document.getElementById("exp-timeline");
     const t = getDict();
     timeline.innerHTML = "";
+    const staticExpMap = (DATA.staticMedia && DATA.staticMedia.experiences) || {};
 
     for (const exp of DATA.experiences) {
       const info = exp[state.lang];
-      const photos = await Storage.getExpPhotos(exp.id);
+      const staticPhotos = (staticExpMap[exp.id] || []).map((src, i) => ({
+        id: `static_${exp.id}_${i}`,
+        name: src.split("/").pop() || `Photo ${i + 1}`,
+        dataUrl: src,
+        isStatic: true
+      }));
+      const savedPhotos = await Storage.getExpPhotos(exp.id);
+      const photos = staticPhotos.concat(savedPhotos);
       const periodText = state.lang === "en" ? exp.periodEn : exp.period;
 
       const card = document.createElement("article");
       card.className = "exp-card";
 
-      // Show 2 roomy empty slots initially; once photos exist, keep 1 clean "+ Add" slot alongside them
-      const emptySlotsCount = photos.length === 0 ? 2 : 1;
+      // In Locked Mode, hide empty slots and hide the gallery box completely if there are 0 photos
+      const emptySlotsCount = IS_LOCKED ? 0 : photos.length === 0 ? 2 : 1;
+      const showGalleryBox = !IS_LOCKED || photos.length > 0;
 
       card.innerHTML = `
         <div class="exp-top">
@@ -344,72 +361,87 @@
         <ul class="exp-bullets">
           ${info.bullets.map((b) => `<li>${b}</li>`).join("")}
         </ul>
-        <div class="exp-gallery-box">
+        ${
+          showGalleryBox
+            ? `<div class="exp-gallery-box">
           <div class="exp-gallery-header">
             <span class="exp-gallery-title">📸 ${t.exp.galleryLabel} (${photos.length})</span>
-            <label class="mario-btn mario-btn-small mario-btn-gold">
+            ${
+              IS_LOCKED
+                ? ""
+                : `<label class="mario-btn mario-btn-small mario-btn-gold exp-upload-btn">
               <input type="file" accept="image/*" multiple class="sr-only" data-exp-upload="${exp.id}" />
               ${t.exp.addPhotosBtn}
-            </label>
+            </label>`
+            }
           </div>
           <div class="exp-photo-grid" data-photo-count="${photos.length}"></div>
-        </div>
+        </div>`
+            : ""
+        }
       `;
 
-      const photoGrid = card.querySelector(".exp-photo-grid");
+      if (showGalleryBox) {
+        const photoGrid = card.querySelector(".exp-photo-grid");
 
-      photos.forEach((ph, idx) => {
-        const slot = document.createElement("div");
-        slot.className = "photo-slot";
-        slot.innerHTML = `
-          <img src="${ph.dataUrl}" alt="${info.role} - ${ph.name}" loading="lazy" decoding="async" />
-          <div class="photo-caption-bar">
-            <span class="photo-caption-name" title="${ph.name}">${ph.name}</span>
-            <span class="photo-zoom-hint" aria-hidden="true">🔍</span>
-          </div>
-          <button type="button" class="photo-del-btn" aria-label="Xóa ảnh ${ph.name}">✕</button>
-        `;
-        const openZoom = () => {
-          Audio.playSfx("coin");
-          openLightbox(photos, idx);
-        };
-        slot.querySelector("img").addEventListener("click", openZoom);
-        slot.querySelector(".photo-zoom-hint").addEventListener("click", openZoom);
-        slot.querySelector(".photo-del-btn").addEventListener("click", async () => {
-          Audio.playSfx("bump");
-          await Storage.removeExpPhoto(exp.id, ph.id);
-          renderExperiences();
+        photos.forEach((ph, idx) => {
+          const slot = document.createElement("div");
+          slot.className = "photo-slot";
+          const canDelete = !IS_LOCKED && !ph.isStatic;
+          slot.innerHTML = `
+            <img src="${ph.dataUrl}" alt="${info.role} - ${ph.name}" loading="lazy" decoding="async" />
+            <div class="photo-caption-bar">
+              <span class="photo-caption-name" title="${ph.name}">${ph.name}</span>
+              <span class="photo-zoom-hint" aria-hidden="true">🔍</span>
+            </div>
+            ${canDelete ? `<button type="button" class="photo-del-btn" aria-label="Xóa ảnh ${ph.name}">✕</button>` : ""}
+          `;
+          const openZoom = () => {
+            Audio.playSfx("coin");
+            openLightbox(photos, idx);
+          };
+          slot.querySelector("img").addEventListener("click", openZoom);
+          slot.querySelector(".photo-zoom-hint").addEventListener("click", openZoom);
+          if (canDelete) {
+            slot.querySelector(".photo-del-btn").addEventListener("click", async () => {
+              Audio.playSfx("bump");
+              await Storage.removeExpPhoto(exp.id, ph.id);
+              renderExperiences();
+            });
+          }
+          photoGrid.appendChild(slot);
         });
-        photoGrid.appendChild(slot);
-      });
 
-      for (let i = 0; i < emptySlotsCount; i++) {
-        const emptyLabel = document.createElement("label");
-        emptyLabel.className = "photo-empty-slot";
-        emptyLabel.innerHTML = `
-          <input type="file" accept="image/*" multiple class="sr-only" />
-          <span aria-hidden="true">🖼️</span>
-          <span>${t.exp.emptySlotTitle} #${photos.length + i + 1}</span>
-          <small>${t.exp.emptySlotSub}</small>
-        `;
-        emptyLabel.querySelector("input").addEventListener("change", async (e) => {
-          if (!e.target.files.length) return;
-          await Storage.addExpPhotos(exp.id, Array.from(e.target.files));
-          Audio.playSfx("powerup");
-          addScore(150, emptyLabel);
-          renderExperiences();
-        });
-        photoGrid.appendChild(emptyLabel);
+        for (let i = 0; i < emptySlotsCount; i++) {
+          const emptyLabel = document.createElement("label");
+          emptyLabel.className = "photo-empty-slot";
+          emptyLabel.innerHTML = `
+            <input type="file" accept="image/*" multiple class="sr-only" />
+            <span aria-hidden="true">🖼️</span>
+            <span>${t.exp.emptySlotTitle} #${photos.length + i + 1}</span>
+            <small>${t.exp.emptySlotSub}</small>
+          `;
+          emptyLabel.querySelector("input").addEventListener("change", async (e) => {
+            if (!e.target.files.length) return;
+            await Storage.addExpPhotos(exp.id, Array.from(e.target.files));
+            Audio.playSfx("powerup");
+            addScore(150, emptyLabel);
+            renderExperiences();
+          });
+          photoGrid.appendChild(emptyLabel);
+        }
+
+        const bulkInput = card.querySelector(`[data-exp-upload="${exp.id}"]`);
+        if (bulkInput) {
+          bulkInput.addEventListener("change", async (e) => {
+            if (!e.target.files.length) return;
+            await Storage.addExpPhotos(exp.id, Array.from(e.target.files));
+            Audio.playSfx("powerup");
+            addScore(150, card);
+            renderExperiences();
+          });
+        }
       }
-
-      const bulkInput = card.querySelector(`[data-exp-upload="${exp.id}"]`);
-      bulkInput.addEventListener("change", async (e) => {
-        if (!e.target.files.length) return;
-        await Storage.addExpPhotos(exp.id, Array.from(e.target.files));
-        Audio.playSfx("powerup");
-        addScore(150, card);
-        renderExperiences();
-      });
 
       timeline.appendChild(card);
     }
@@ -438,11 +470,11 @@
     const resetBtn = document.getElementById("cv-file-reset");
     const dlBtn = document.getElementById("cv-download-file-btn");
 
-    const attached = await Storage.getCvFile();
+    const attached = (DATA.staticMedia && DATA.staticMedia.cvFile) || (await Storage.getCvFile());
     if (attached) {
       uploadedViewer.classList.remove("hidden");
       sheet.classList.add("hidden");
-      resetBtn.classList.remove("hidden");
+      if (!IS_LOCKED) resetBtn.classList.remove("hidden");
       dlBtn.classList.remove("hidden");
       dlBtn.href = attached.dataUrl;
       dlBtn.setAttribute("download", attached.name || "CV_Nguyen_Mai_Anh");
@@ -531,7 +563,7 @@
     const img = document.getElementById("hero-photo-img");
     window.MarioSprites.drawHeroAvatar(canvas);
 
-    const saved = await Storage.getHeroAvatar();
+    const saved = (DATA.staticMedia && DATA.staticMedia.avatar) || (await Storage.getHeroAvatar());
     if (saved) {
       img.src = saved;
       img.classList.remove("hidden");
@@ -915,6 +947,7 @@
   }
 
   function init() {
+    document.documentElement.setAttribute("data-locked", IS_LOCKED ? "true" : "false");
     const canvas = document.getElementById("mario-canvas");
     game = new window.MarioStageGame(canvas, {
       onScore: (pts) => {

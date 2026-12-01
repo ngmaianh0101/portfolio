@@ -83,6 +83,16 @@ body {
   display: none !important;
 }
 
+/* Read-Only Locked Portfolio Mode */
+[data-locked="true"] .avatar-upload-btn,
+[data-locked="true"] .photo-del-btn,
+[data-locked="true"] .photo-empty-slot,
+[data-locked="true"] .exp-upload-btn,
+[data-locked="true"] #cv-file-upload-label,
+[data-locked="true"] #cv-file-reset {
+  display: none !important;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
