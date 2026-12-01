@@ -346,7 +346,7 @@
         dataUrl: ph.dataUrl || ph,
         isStatic: true
       }));
-      const savedPhotos = await Storage.getExpPhotos(exp.id);
+      const savedPhotos = IS_LOCKED && staticPhotos.length > 0 ? [] : await Storage.getExpPhotos(exp.id);
       const photos = staticPhotos.concat(bundledPhotos, savedPhotos);
       const periodText = state.lang === "en" ? exp.periodEn : exp.period;
 

@@ -11,12 +11,60 @@ window.PORTFOLIO_DATA = {
     avatar: "assets/avatar.jpg",
     cvFile: null, // e.g. { name: "CV_Nguyen_Mai_Anh.pdf", type: "application/pdf", dataUrl: "assets/CV_Nguyen_Mai_Anh.pdf" }
     experiences: {
-      "exp-isc": [],
-      "exp-tia19": [],
-      "exp-mc": [],
-      "exp-chao06": [],
-      "exp-peekabook": [],
-      "exp-emci": []
+      "exp-isc": [
+        "assets/photos/exp-isc/01.jpg",
+        "assets/photos/exp-isc/02.jpg",
+        "assets/photos/exp-isc/03.jpg",
+        "assets/photos/exp-isc/04.webp",
+        "assets/photos/exp-isc/05.jpg",
+        "assets/photos/exp-isc/06.jpg",
+        "assets/photos/exp-isc/07.jpg",
+        "assets/photos/exp-isc/08.jpg"
+      ],
+      "exp-tia19": [
+        "assets/photos/exp-tia19/01.webp",
+        "assets/photos/exp-tia19/02.webp",
+        "assets/photos/exp-tia19/03.webp",
+        "assets/photos/exp-tia19/04.webp",
+        "assets/photos/exp-tia19/05.jpg",
+        "assets/photos/exp-tia19/06.jpg",
+        "assets/photos/exp-tia19/07.jpg",
+        "assets/photos/exp-tia19/08.jpg"
+      ],
+      "exp-mc": [
+        "assets/photos/exp-mc/01.webp",
+        "assets/photos/exp-mc/02.webp",
+        "assets/photos/exp-mc/03.jpg",
+        "assets/photos/exp-mc/04.webp"
+      ],
+      "exp-chao06": [
+        "assets/photos/exp-chao06/01.webp",
+        "assets/photos/exp-chao06/02.webp",
+        "assets/photos/exp-chao06/03.webp",
+        "assets/photos/exp-chao06/04.webp",
+        "assets/photos/exp-chao06/05.webp",
+        "assets/photos/exp-chao06/06.webp",
+        "assets/photos/exp-chao06/07.webp",
+        "assets/photos/exp-chao06/08.webp",
+        "assets/photos/exp-chao06/09.png",
+        "assets/photos/exp-chao06/10.webp",
+        "assets/photos/exp-chao06/11.webp",
+        "assets/photos/exp-chao06/12.png"
+      ],
+      "exp-peekabook": [
+        "assets/photos/exp-peekabook/01.jpg",
+        "assets/photos/exp-peekabook/02.jpg",
+        "assets/photos/exp-peekabook/03.jpg",
+        "assets/photos/exp-peekabook/04.webp",
+        "assets/photos/exp-peekabook/05.webp",
+        "assets/photos/exp-peekabook/06.webp"
+      ],
+      "exp-emci": [
+        "assets/photos/exp-emci/01.webp",
+        "assets/photos/exp-emci/02.jpg",
+        "assets/photos/exp-emci/03.jpg",
+        "assets/photos/exp-emci/04.jpg"
+      ]
     }
   },
   profile: {
